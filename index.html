@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medicare Patient Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-blue: #2B50EC;
+      --secondary-blue: #3C7EFF;
+      --bg-white: #ffffff;
+      --bg-light: #F7F8FA;
+      --text-dark: #2F2F2F;
+      --text-muted: #888888;
+      --success-green: #00B67A;
+      --error-red: #F6534E;
+      --border-light: #E5E5E5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--bg-white);
+      padding: 20px;
+      position: fixed;
+      height: 100%;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar h4 {
+      font-weight: bold;
+      color: var(--primary-blue);
+    }
+
+    .sidebar .nav-link {
+      color: var(--text-muted);
+      padding: 10px 0;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .sidebar .nav-link.active,
+    .sidebar .nav-link:hover {
+      color: var(--primary-blue);
+      font-weight: 500;
+    }
+
+    .main-content {
+      margin-left: 270px;
+      padding: 30px;
+      width: calc(100% - 270px);
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .card-custom {
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s ease;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-custom h6 {
+      color: var(--primary-blue);
+    }
+
+    .status-success {
+      color: var(--success-green);
+    }
+
+    .status-error {
+      color: var(--error-red);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <h4>Medicare</h4>
+    <ul class="nav flex-column mt-4">
+      <li><a class="nav-link active" href="#">Dashboard</a></li>
+      <li><a class="nav-link" href="#">Schedule</a></li>
+      <li><a class="nav-link" href="#">Tasks</a></li>
+      <li><a class="nav-link" href="#">Patients</a></li>
+      <li><a class="nav-link" href="#">Messages</a></li>
+      <li><a class="nav-link" href="#">Analytics</a></li>
+    </ul>
+
+    <hr class="my-3">
+
+    <ul class="nav flex-column">
+      <li><a class="nav-link" href="#">Settings</a></li>
+      <li><a class="nav-link" href="#">Support</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header-row">
+      <h2>Patient Details — AR Shakir</h2>
+      <button class="btn btn-primary">Add Record</button>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="card card-custom p-3">
+          <h6>Heart Rate</h6>
+          <p>70/120</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-custom p-3">
+          <h6>Fever</h6>
+          <p>98 °F</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-custom p-3">
+          <h6>Blood Pressure</h6>
+          <p>70/120</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-custom p-3">
+          <h6>Fever History</h6>
+          <p>99 <span class="status-success">+12%</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart & Info Row -->
+    <div class="row g-3">
+      <div class="col-md-8">
+        <div class="card card-custom p-3">
+          <h5>Heart ECG (1–7 Dec 2020)</h5>
+          <!-- Placeholder for chart -->
+          <div style="height: 200px; background: #e9ecef;"></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom p-3 mb-3">
+          <h6>Doctor Info</h6>
+          <p>Dr. Mike Taylor<br>Heart Specialist</p>
+        </div>
+        <div class="card card-custom p-3 mb-3">
+          <h6>Scheduled Appointments</h6>
+          <p>Damian Lewis – 10:30–11:00am</p>
+          <p>Mike Taylor – 11:30–12:00pm</p>
+        </div>
+        <div class="card card-custom p-3">
+          <h6>Patient Bill Due</h6>
+          <p>₹ 9,358.20</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
